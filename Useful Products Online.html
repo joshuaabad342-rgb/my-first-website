@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Useful Products Online</title>
+<style>
+  /* Reset some default styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #121212; /* Dark background for sleek style */
+    color: #e0e0e0; /* Softer light text for contrast */
+    line-height: 1.6;
+    transition: background-color 0.3s ease;
+  }
+
+  /* Header with decorative glow and shadow */
+  header {
+    background-color: #1f1f1f;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    animation: headerGlow 4s infinite alternate;
+  }
+
+  @keyframes headerGlow {
+    0% { box-shadow: 0 4px 8px rgba(0,0,0,0.6); }
+    100% { box-shadow: 0 8px 16px rgba(255, 215, 0, 0.8); }
+  }
+
+  /* Title with checkmark and glowing effect */
+  h1 {
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    color: #f0f0f0;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  h1::after {
+    content: "✔"; 
+    color: #00ff00; /* Green checkmark */
+    font-size: 1.4em;
+    margin-left: 8px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.8;
+    }
+  }
+
+  /* Navigation links with hover effects */
+  nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  nav a:hover {
+    background-color: #333;
+    color: #ffd700;
+    transform: scale(1.05);
+    box-shadow: 0 0 8px #ffd700 inset;
+  }
+
+  /* Container for main content */
+  .container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  /* Section headers with styled underline and glow */
+  section h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #f0f0f0;
+    border-bottom: 2px solid #444;
+    padding-bottom: 8px;
+    position: relative;
+  }
+
+  /* Decorative underline glow for section headers */
+  section h2::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 60px;
+    background: linear-gradient(90deg, #ffd700, #ffa500);
+    margin-top: 4px;
+    border-radius: 2px;
+    box-shadow: 0 0 8px #ffd700;
+    transition: all 0.3s ease;
+  }
+
+  /* Paragraph styles for readability */
+  p {
+    margin-bottom: 20px;
+    font-size: 1em;
+  }
+
+  /* Products grid with responsiveness */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  /* Product card with dark theme and glowing hover */
+  .product-card {
+    background-color: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border 0.3s;
+    border: 1px solid transparent;
+  }
+
+  /* Hover effect for product card with glow and lift */
+  .product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 20px #ffd700 inset, 0 8px 24px rgba(0,0,0,0.8);
+    border-color: #555;
+    background-color: #2a2a2a;
+  }
+
+  /* Product images with zoom and brightness on hover */
+  .product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s, filter 0.3s;
+  }
+
+  .product-image:hover {
+    transform: scale(1.02);
+    filter: brightness(1.07);
+  }
+
+  /* Product details container */
+  .product-details {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+
+  /* Product title with hover glow */
+  .product-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f0f0f0;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+
+  .product-title:hover {
+    color: #00bfff;
+    text-shadow: 0 0 4px #00bfff;
+  }
+
+  /* Price with glow and pulse animation */
+  .product-price {
+    font-size: 1.3em;
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-shadow: 0 0 4px #ffd700;
+    animation: pulsePrice 2s infinite alternate;
+  }
+
+  @keyframes pulsePrice {
+    0% { text-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700; }
+    100% { text-shadow: 0 0 8px #ffd700, 0 0 12px #ffd700; }
+  }
+
+  /* Buy button with gradient border and glow */
+  .buy-button {
+    display: inline-block;
+    background-color: #800000;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  /* Hover effect on buy button with glow and slight scale */
+  .buy-button:hover {
+    background-color: #a52a2a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3), 0 0 8px #ffd700 inset;
+    transform: scale(1.02);
+  }
+
+  /* Footer with refined look and glow on hover for elegance */
+  footer {
+    background-color: #1f1f1f;
+    color: #ccc;
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 60px;
+    font-size: 0.9em;
+    border-top: 1px solid #444;
+    transition: box-shadow 0.3s, background 0.3s;
+  }
+
+  footer:hover {
+    box-shadow: inset 0 -2px 0 #444, 0 0 15px #ffd700 inset;
+    background: linear-gradient(135deg, #333, #1f1f1f);
+  }
+
+  /* Smooth scroll for navigation links */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Section spacing and decoration */
+  section {
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  /* Responsive adjustments for small screens */
+  @media(max-width: 600px) {
+    header {
+      flex-direction: column;
+      align-items: center;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 5px 10px;
+    }
+    h1 {
+      font-size: 1.5em;
+    }
+    section h2 {
+      font-size: 1.5em;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Useful Products Online</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+  <div class="container">
+    <h2>Welcome to Our Store</h2>
+    <p>Explore our curated selection of useful products designed to make your life easier and more efficient. Browse through our collection and find the perfect items for your needs.</p>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section id="products">
+  <div class="container">
+    <h2>Our Products</h2>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1587614291884-0d7f7a9b0f8b?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Reusable Water Bottle" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Reusable Water Bottle</div>
+            <div class="product-price">$12.99</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Reusable%20Water%20Bottle" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1604947640829-2a3e2b8f6b7a?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Wireless Earbuds" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Wireless Earbuds</div>
+            <div class="product-price">$29.99</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Wireless%20Earbuds" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1590078307708-8a7a8f7f2f3f?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Multi-Tool Kit" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Multi-Tool Kit</div>
+            <div class="product-price">$45.50</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Multi-Tool%20Kit" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1601564533287-0d5c4f6c4f87?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Portable Power Bank" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Portable Power Bank</div>
+            <div class="product-price">$19.99</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Portable%20Power%20Bank" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 5 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1555041416-a81aa7b9bda4?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Smart LED Bulb" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Smart LED Bulb</div>
+            <div class="product-price">$15.75</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Smart%20LED%20Bulb" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 6 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1605332518983-4c1ad3c8b718?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Foldable Backpack" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Foldable Backpack</div>
+            <div class="product-price">$24.99</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Foldable%20Backpack" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 7 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a8?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Stainless Steel Straw" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Stainless Steel Straw</div>
+            <div class="product-price">$8.50</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Stainless%20Steel%20Straw" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 8 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1578391834682-8e5d0b2e6e0d?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Yoga Mat" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Yoga Mat</div>
+            <div class="product-price">$22.00</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Yoga%20Mat" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 9 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1603578572694-7f1b0ef0d4e3?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="LED Flashlight" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">LED Flashlight</div>
+            <div class="product-price">$13.40</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=LED%20Flashlight" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 10 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Laptop Stand" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Laptop Stand</div>
+            <div class="product-price">$27.99</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Laptop%20Stand" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 11 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1606590517952-2a4b0f7f58a4?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Cleaning Robot" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Cleaning Robot</div>
+            <div class="product-price">$99.99</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Cleaning%20Robot" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+      <!-- Product 12 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1583337130424-8b7c6a1f7b55?ixlib=rb-4.0.8&auto=format&fit=crop&w=800&q=60" alt="Digital Alarm Clock" class="product-image" />
+        <div class="product-details">
+          <div>
+            <div class="product-title">Digital Alarm Clock</div>
+            <div class="product-price">$14.50</div>
+          </div>
+          <a href="https://shopee.ph/search?keyword=Digital%20Alarm%20Clock" target="_blank" rel="noopener noreferrer" class="buy-button">Buy on Shopee</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="container">
+    <h2>Contact Us</h2>
+    <p>Have questions or need assistance? Email us at <a href="mailto:affiliatescapital2@gmail.com" style="color:#ffd700;">affiliatescapital2@gmail.com</a>.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 Useful Products Online. All rights reserved.
+</footer>
+</body>
+</html>
